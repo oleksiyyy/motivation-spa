@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Push</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .app {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .task {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .streak {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .quote {
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <h1>🔥 Daily Push</h1>
+
+    <div class="task" id="task"></div>
+
+    <button onclick="completeTask()">✅ Виконано</button>
+
+    <div class="streak">
+        Серія днів: <span id="streak">0</span>
+    </div>
+
+    <div class="quote" id="quote"></div>
+</div>
+
+<script>
+    const tasks = [
+        "Пройди 5000 кроків",
+        "Прочитай 10 сторінок",
+        "Напиши 3 речі, за які вдячний",
+        "Зроби 20 віджимань",
+        "Попрацюй 30 хв без телефону"
+    ];
+
+    const quotes = [
+        "Stay hungry, stay foolish. — Steve Jobs",
+        "Turn your wounds into wisdom. — Oprah Winfrey",
+        "Believe you can and you're halfway there.",
+        "Success is built on daily habits."
+    ];
+
+    const today = new Date().getDate();
+
+    // Показуємо завдання дня
+    document.getElementById("task").innerText = tasks[today % tasks.length];
+
+    // Показуємо цитату
+    document.getElementById("quote").innerText = quotes[today % quotes.length];
+
+    // Отримуємо серію з localStorage
+    let streak = localStorage.getItem("streak") || 0;
+    document.getElementById("streak").innerText = streak;
+
+    function completeTask() {
+        streak++;
+        localStorage.setItem("streak", streak);
+        document.getElementById("streak").innerText = streak;
+        alert("Молодець! 🔥");
+    }
+</script>
+
+</body>
+</html>
